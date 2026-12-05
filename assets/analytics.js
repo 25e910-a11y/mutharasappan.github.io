@@ -13,8 +13,8 @@
   #toggle-goatcounter at the end of the address.
 */
 (function () {
-  var GOATCOUNTER_CODE = "";
-  var CLARITY_ID = "";
+  var GOATCOUNTER_CODE = "mutharasappan";
+  var CLARITY_ID = "zo5167rasj";
 
   var on = false;
 
