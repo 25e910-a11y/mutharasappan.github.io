@@ -37,7 +37,7 @@
         "sourceOrganization": { "@type": "CollegeOrUniversity", "name": "PSG College of Technology" },
         "keywords": "3-phase power monitoring, fault localisation, PZEM-004T, ESP32-S3, IoT, FastAPI, smart grid, Vishwakarma Awards",
         "isBasedOn": "https://github.com/25e910-a11y/GridSense",
-        "dateModified": "2026-11-25"
+        "dateModified": "2026-12-24"
       },
       {
         "@type": "BreadcrumbList",
@@ -67,7 +67,7 @@
     <h1>GridSense</h1>
     <p class="lead">A system that watches a 3-phase supply panel by panel and tells maintenance staff which panel and which phase has a problem, before someone has to go looking for it.</p>
     <ul class="meta">
-      <li class="lamp built">Prototype built, Stage 3 submitted</li>
+      <li class="lamp progress">One-phase prototype tested, Stage 3 submitted</li>
       <li>Vishwakarma Awards 2026-27, Stage 3</li>
       <li>Sustainable Energy: Smart Grids &amp; Decentralised Power Distribution</li>
       <li>PSG College of Technology, Coimbatore</li>
@@ -100,7 +100,7 @@
     </div>
     <p>A meter module that stops answering is logged as a sensor fault, never as a lost phase. Limits can be changed per device, and a new device can run in log-only mode while its limits are checked against a reference meter.</p>
 
-    <h2>Hardware</h2>
+    <h2>Hardware in the full design</h2>
     <div class="table-wrap">
     <table>
       <thead><tr><th>Part</th><th>Used for</th></tr></thead>
@@ -116,13 +116,37 @@
     </div>
 
     <h2>Software</h2>
-    <p>The backend is written in Python with FastAPI and PostgreSQL. The dashboard is React with TypeScript and shows live readings per phase, faults, work orders and the campus layout. A built-in simulator sends test readings, which are stored and shown as demo data. The code is on GitHub.</p>
+    <p>The backend is written in Python with FastAPI and PostgreSQL. The dashboard is React with TypeScript and shows live readings per phase, faults, work orders and the campus layout. A built-in simulator can send test readings for demos. The code is on GitHub.</p>
+
+    <h2>The Stage 3 prototype</h2>
+    <p>For Stage 3 we built the node on a breadboard and measured one phase (R). It uses a Seeed XIAO ESP32-S3, one PZEM-004T V4 with a CT, a DS18B20 temperature sensor and a DS3231 clock. The ESP32 reads the PZEM over Modbus-RTU at 9600 baud, checks each reading against the alarm rules and sends it to the dashboard with a clock timestamp. Mains wiring sits on screw terminals, away from the 5 V side.</p>
+    <p>We also designed a controller PCB. It went through five versions, and rev D.1 passes the design rule check in EasyEDA. It has not been made yet.</p>
+
+    <h2>Test results</h2>
+    <p>We logged live single-phase mains for 3.75 hours on 20 December 2026, on a bench in our hostel room at PSG Tech, with a lamp as the load. The supply came through a fused feed and an MCB and RCD protected socket.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>What we measured</th><th>Our target</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Time between readings</td><td>10 s or less</td><td>7 s (median)</td></tr>
+        <tr><td>Delay before a reading shows (95% of readings)</td><td>120 s or less</td><td>52 s</td></tr>
+        <tr><td>Unattended logging</td><td>3 h or more</td><td>3.75 h, 1,102 readings</td></tr>
+        <tr><td>Mains voltage</td><td>Inside 195.5 to 253 V</td><td>202 to 208 V (205.4 V average)</td></tr>
+        <tr><td>Frequency</td><td></td><td>49.8 to 50.1 Hz</td></tr>
+        <tr><td>Power factor</td><td></td><td>0.96 (median)</td></tr>
+        <tr><td>Board temperature</td><td></td><td>28.3 to 29.2 °C</td></tr>
+        <tr><td>Communication fault</td><td>Caught and logged</td><td>1 of 1 caught, logged with its time and cleared</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The biggest problem we hit was the PZEM not answering at all: 282 failed reads in a row. It started working once we powered its measuring side from the mains line and neutral and moved it to the ESP32's hardware serial pins.</p>
 
     <h2>Where it stands</h2>
     <p>GridSense started as our college project, the IoT Based Power Monitoring and Fault Identification System. GridSense is the short name we use for the competition.</p>
-    <p>GridSense cleared Stage 1 and Stage 2 of the Vishwakarma Awards 2026-27. The backend, dashboard and database run on a laptop and the backend tests pass. Our team built the working hardware prototype and submitted it for Stage 3 in December 2026.</p>
+    <p>GridSense cleared Stage 1 and Stage 2 of the Vishwakarma Awards 2026-27. We built a working prototype on one phase, tested it on live mains and submitted it for Stage 3 in December 2026. We are a team of three.</p>
+    <p>Next: get the rev D.1 PCB made, add PZEM modules for the Y and B phases, put the node in a proper enclosure and test it on a real 3-phase supply.</p>
 
-    <div class="note"><p>GridSense only monitors and alerts. It does not protect anything and does not replace fuses, MCBs, earthing or proper isolation. All mains work is done under qualified supervision.</p></div>
+    <div class="note"><p>GridSense only monitors and alerts. It does not protect anything and does not replace fuses, MCBs, earthing or proper isolation. Our live tests run only from a fused feed and an MCB and RCD protected socket.</p></div>
 
     <div class="cta">
       <a href="https://github.com/25e910-a11y/GridSense">Code on GitHub</a>

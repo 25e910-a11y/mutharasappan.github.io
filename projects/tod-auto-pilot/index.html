@@ -34,7 +34,7 @@
           "name": "Mutharasappan Arunachalam"
         },
         "keywords": "Time-of-Day tariff, ToD, load shifting, demand side management, ESP32, PZEM-004T, energy saving",
-        "dateModified": "2026-11-25"
+        "dateModified": "2026-12-24"
       },
       {
         "@type": "BreadcrumbList",
@@ -70,28 +70,40 @@
     </ul>
 
     <h2>The problem</h2>
-    <p>Under a Time-of-Day (ToD) tariff, the same unit of electricity costs more at peak hours and less at off-peak hours. Many loads don't need to run at a fixed time: a pump filling a tank, a water heater, a battery charger. If they run at peak hours by habit, the bill is higher than it needs to be.</p>
+    <p>Under a Time-of-Day (ToD) tariff, the same unit of electricity costs more at peak hours and less at night. In Tamil Nadu, the TNERC tariff order of September 2022 adds 25% for ToD consumers at 6 to 10 AM and 6 to 10 PM, and gives a 5% rebate from 10 PM to 5 AM. The Electricity (Rights of Consumers) Amendment Rules, 2023 extend ToD tariffs to most consumers, and straight away to anyone with a smart meter.</p>
+    <p>Many loads don't need to run at a fixed time: a geyser, a pump filling a tank, a washing machine. Moving one unit from the peak window to the night window saves 30% of the base energy charge on that unit. But people keep running these loads at peak hours, because nothing moves them automatically.</p>
 
-    <h2>What it does</h2>
+    <h2>What I found</h2>
+    <p>I ran a survey of 28 people through a Google Form. 71% had heard that tariffs can change with the time of day, but only 21% knew how, and only 18% usually ran heavy appliances late at night. Most were aged 18 to 25, so a wider survey of people who pay the bills is a next step. I also spoke with an Assistant Executive Engineer in TANGEDCO's distribution division about how ToD billing is rolling out.</p>
+
+    <h2>How it works</h2>
     <ul>
-      <li>Keeps the time of day with a real-time clock, so it knows which tariff period it is in.</li>
-      <li>Measures the power each load draws with a PZEM-004T energy meter module.</li>
-      <li>Switches the loads that can wait into the cheaper hours through SSRs, relays and contactors.</li>
+      <li>It is a plug-in smart socket that sits between the appliance and the wall socket.</li>
+      <li>A PZEM-004T module measures voltage, current, power and energy.</li>
+      <li>An ESP32 reads the time from a real-time clock and runs the tariff schedule on the device itself, so it keeps working without internet.</li>
+      <li>A solid state relay keeps the appliance off during the peak window. If the current goes above 9 A (90% of the relay rating), it cuts the load and sounds a buzzer.</li>
+      <li>A web dashboard shows live power, energy, cost and savings, keeps an event log and lets you switch the load on or off by hand at any time.</li>
     </ul>
-    <p>Version 2 monitors and controls three loads at a time.</p>
 
-    <h2>Parts</h2>
+    <h2>Two versions</h2>
     <div class="table-wrap">
     <table>
-      <thead><tr><th>Part</th><th>Used for</th></tr></thead>
+      <thead><tr><th></th><th>Version 1</th><th>Version 2</th></tr></thead>
       <tbody>
-        <tr><td>ESP32</td><td>Controller</td></tr>
-        <tr><td>PZEM-004T</td><td>Voltage, current, power and energy for each load</td></tr>
-        <tr><td>RTC module</td><td>Time of day for the tariff periods</td></tr>
-        <tr><td>SSR, relays and contactors</td><td>Switching the loads</td></tr>
+        <tr><td>Controller</td><td>ESP32 with a DS1307 clock</td><td>Seeed XIAO ESP32-S3 with a clock</td></tr>
+        <tr><td>Metering</td><td>1 PZEM-004T with CT</td><td>3 PZEM-004T with CTs, on one serial line</td></tr>
+        <tr><td>Switching</td><td>1 solid state relay</td><td>3 solid state relays, one per load</td></tr>
+        <tr><td>Tested with</td><td>One bulb load</td><td>Three bulb loads</td></tr>
       </tbody>
     </table>
     </div>
+    <p>The parts for version 1 cost about ₹1,419. The dashboard is HTML, CSS and JavaScript with Chart.js. Readings are logged to a Google Sheet and the dashboard picks up the latest one every 1.5 seconds. Override commands go straight to the ESP32 over the local Wi-Fi.</p>
+
+    <h2>How much it can save</h2>
+    <p>At a base rate of ₹8 per unit, a 2 kW geyser that runs for 1 hour a day uses about 60 units a month. Moving that from the peak window to the night window saves about ₹144 a month. These numbers are worked out from the tariff, not yet measured in a home. Running a pilot with real households is the next step.</p>
+
+    <h2>Background</h2>
+    <p>I built ToD Auto-Pilot as my capstone project at PSG Tech. The first version was for the course Experiencing Entrepreneurship (May 2026), guided by Dr. S. Suriya. Version 2, with a market study and a startup plan, was for Venture Development (November 2026), guided by Dr. N. Muthuram.</p>
 
     <div class="cta">
       <a href="../../#contact">Ask me about it</a>
