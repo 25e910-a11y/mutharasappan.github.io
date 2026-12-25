@@ -43,7 +43,7 @@
       if (!footer) return;
       var p = document.createElement("p");
       p.className = "analytics-note";
-      p.textContent = "This site uses anonymous analytics to count visits.";
+      p.textContent = "This site uses GoatCounter to count visits and Microsoft Clarity to see how pages are used, including clicks and scrolling.";
       footer.appendChild(p);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add);

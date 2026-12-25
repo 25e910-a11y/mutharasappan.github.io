@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ToD Auto-Pilot: load shifting for Time-of-Day tariffs | Mutharasappan Arunachalam</title>
-  <meta name="description" content="ToD Auto-Pilot is a smart socket that keeps deferrable loads off in the peak window of a Time-of-Day tariff. Two working versions, a 28-person survey and a capstone report at PSG Tech. By Mutharasappan Arunachalam.">
+  <meta name="description" content="ToD Auto-Pilot keeps loads that can wait off in the peak window of a Time-of-Day tariff. Two working versions, a 28-person survey and a capstone report at PSG Tech. By Mutharasappan Arunachalam.">
   <meta name="author" content="Mutharasappan Arunachalam">
   <meta name="theme-color" content="#ECEEE9">
   <meta name="color-scheme" content="light dark">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Mutharasappan Arunachalam">
   <meta property="og:title" content="ToD Auto-Pilot: load shifting for Time-of-Day tariffs">
-  <meta property="og:description" content="A smart socket that runs loads like a geyser or a pump in the cheaper hours. Version 2 controls three loads at a time.">
+  <meta property="og:description" content="Runs loads that can wait in the cheaper hours. Version 2 controls three loads and was tested with three bulbs.">
   <meta property="og:url" content="https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/">
   <meta property="og:image" content="https://25e910-a11y.github.io/mutharasappan.github.io/assets/og-tod.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,9 +28,9 @@
       "@type": "CreativeWork",
       "@id": "https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/#project",
       "name": "ToD Auto-Pilot",
-      "description": "A plug-in smart socket that keeps deferrable loads off during the peak window of a Time-of-Day tariff. Version 2 monitors and controls three loads at a time.",
+      "description": "A smart socket design that keeps deferrable loads off during the peak window of a Time-of-Day tariff. Version 2 monitors and controls three loads at a time.",
       "url": "https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/",
-      "image": "https://25e910-a11y.github.io/mutharasappan.github.io/assets/img/tod-v2-test-1200.webp",
+      "image": "https://25e910-a11y.github.io/mutharasappan.github.io/assets/img/tod-v1-board-800.webp",
       "creator": {
         "@type": "Person",
         "@id": "https://25e910-a11y.github.io/mutharasappan.github.io/#person",
@@ -95,19 +95,15 @@
     <div class="page-top">
       <div>
         <h1>ToD Auto-Pilot</h1>
-        <p class="lead">A plug-in smart socket that keeps loads like a geyser or a pump off in the peak hours of a Time-of-Day tariff and runs them when power is cheaper.</p>
+        <p class="lead">A smart socket design that keeps loads like a geyser or a pump off in the peak hours of a Time-of-Day tariff, and lets them run when power is cheaper.</p>
         <ul class="meta">
           <li class="lamp built">Built, version 2</li>
           <li>Load management</li>
           <li>Capstone project, PSG College of Technology</li>
         </ul>
       </div>
-      <div class="plate"><div class="plate-title"><span>Rating plate</span></div><dl><dt>Version 1</dt><dd>One load, tested with a bulb</dd><dt>Version 2</dt><dd>Three loads, tested with three bulbs</dd><dt>Parts, v1</dt><dd>About ₹1,419</dd><dt>Works offline</dt><dd>Yes, the schedule runs on the device</dd><dt>Overload cut</dt><dd>Above 9 A, with a buzzer</dd><dt>Research</dt><dd>28-person survey, TANGEDCO engineer</dd></dl></div>
+      <div class="plate"><div class="plate-title"><span>Rating plate</span></div><dl><dt>Version 1</dt><dd>One load, tested with a bulb</dd><dt>Version 2</dt><dd>Three loads, tested with three bulbs</dd><dt>Parts, v1</dt><dd>About ₹1,419</dd><dt>Form</dt><dd>Open boards, no enclosure yet</dd><dt>Not tested yet</dt><dd>Real appliances, overload cut-off</dd><dt>Research</dt><dd>28-person survey, TANGEDCO engineer</dd></dl></div>
     </div>
-    <figure class="hero-fig">
-      <img src="../../assets/img/tod-v2-test-800.webp" srcset="../../assets/img/tod-v2-test-800.webp 800w, ../../assets/img/tod-v2-test-1200.webp 1200w" sizes="(max-width: 1160px) 100vw, 1120px" alt="ToD Auto-Pilot version 2 under test with three bulb loads, a laptop showing the dashboard and a multimeter" width="1200" height="876" loading="eager" fetchpriority="high" decoding="async">
-      <figcaption>Version 2 under test: (A) laptop with the live dashboard, (B) the board, (C) three bulb loads, (D) multimeter.</figcaption>
-    </figure>
 
     <div class="prose">
       <h2>The problem</h2>
@@ -119,10 +115,10 @@
 
       <h2>How it works</h2>
       <ul>
-        <li>It sits between the appliance and the wall socket, so no rewiring is needed.</li>
+        <li>It is designed to plug in between the appliance and the wall socket, so no rewiring is needed. The prototypes are open boards.</li>
         <li>A PZEM-004T module measures voltage, current, power and energy.</li>
         <li>An ESP32 reads the time from a real-time clock and runs the tariff schedule on the device itself, so it keeps working without internet.</li>
-        <li>A solid state relay keeps the appliance off during the peak window. If the current goes above 9 A (90% of the relay rating), it cuts the load and sounds a buzzer.</li>
+        <li>A solid state relay keeps the appliance off during the peak window. In version 1, the code also cuts the load and sounds a buzzer above 9 A, which is 90% of its relay's rating.</li>
         <li>A web dashboard shows live power, energy, cost and savings, keeps an event log and lets you switch the load on or off by hand at any time.</li>
       </ul>
     </div>
@@ -133,8 +129,8 @@
         <figcaption>Version 2 wiring. Each phase has its own CT and PZEM-004T, and each solid state relay switches one load.</figcaption>
       </figure>
       <figure>
-        <img src="../../assets/img/tod-v2-board-700.webp" srcset="../../assets/img/tod-v2-board-700.webp 700w, ../../assets/img/tod-v2-board-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 552px" alt="Version 2 board with numbered parts: three solid state relays, PZEM modules, XIAO ESP32-S3 and power supply" width="700" height="934" loading="lazy" decoding="async">
-        <figcaption>The version 2 board, numbered to match the wiring diagram.</figcaption>
+        <img src="../../assets/img/tod-v2-bench-692.webp" srcset="../../assets/img/tod-v2-bench-692.webp 692w" sizes="(max-width: 900px) 100vw, 552px" alt="Version 2 board (B) on the bench with three bulb loads (C) hanging below the table" width="692" height="850" loading="lazy" decoding="async">
+        <figcaption>Version 2 on the bench: (B) the board, (C) the three bulb loads.</figcaption>
       </figure>
     </div>
 
@@ -149,17 +145,17 @@
           <tr><td>Tested with</td><td>One bulb load</td><td>Three bulb loads</td></tr>
         </tbody>
       </table></div>
-      <p>The parts for version 1 cost about ₹1,419. The dashboard is HTML, CSS and JavaScript with Chart.js. Readings are logged to a Google Sheet and the dashboard picks up the latest one every 1.5 seconds. Override commands go straight to the ESP32 over the local Wi-Fi.</p>
+      <p>The parts list for version 1 comes to about ₹1,419, including an enclosure. The dashboard is HTML, CSS and JavaScript with Chart.js. Readings are logged to a Google Sheet and the dashboard picks up the latest one every 1.5 seconds. Override commands go straight to the ESP32 over the local Wi-Fi.</p>
     </div>
 
     <div class="wide grid-2">
       <figure>
-        <img src="../../assets/img/tod-v1-board-800.webp" srcset="../../assets/img/tod-v1-board-800.webp 800w" sizes="(max-width: 900px) 100vw, 552px" alt="Version 1 board: ESP32, PZEM-004T with its CT coil, real-time clock with coin cell, LEDs and buzzer on a perfboard" width="800" height="604" loading="lazy" decoding="async">
-        <figcaption>Version 1: one PZEM-004T with its CT, an ESP32, a DS1307 clock, LEDs and a buzzer.</figcaption>
+        <img src="../../assets/img/tod-v1-board-800.webp" srcset="../../assets/img/tod-v1-board-800.webp 800w" sizes="(max-width: 900px) 100vw, 552px" alt="Version 1 board: ESP32, current transformer, real-time clock with coin cell, LEDs and buzzer on a perfboard" width="800" height="604" loading="lazy" decoding="async">
+        <figcaption>The version 1 board: ESP32, clock with a coin cell, LEDs, buzzer and the current transformer.</figcaption>
       </figure>
       <figure>
-        <img src="../../assets/img/tod-dashboard-800.webp" srcset="../../assets/img/tod-dashboard-800.webp 800w, ../../assets/img/tod-dashboard-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 552px" alt="ToD Auto-Pilot dashboard showing live power, current, voltage, energy, cost, savings, a real-time power graph and the load status" width="800" height="500" loading="lazy" decoding="async">
-        <figcaption>The dashboard: live readings, cost and savings today, the power graph and the manual override.</figcaption>
+        <img src="../../assets/img/tod-dashboard-800.webp" srcset="../../assets/img/tod-dashboard-800.webp 800w, ../../assets/img/tod-dashboard-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 552px" alt="ToD Auto-Pilot dashboard in demo mode with simulated power, voltage, cost and savings" width="800" height="500" loading="lazy" decoding="async">
+        <figcaption>The dashboard in demo mode. These readings are simulated, and it is set to a Maharashtra tariff.</figcaption>
       </figure>
     </div>
 
@@ -171,7 +167,7 @@
       <ol class="next">
         <li>Run a pilot with real households and record what they actually save.</li>
         <li>Survey more people who pay the electricity bill, not just students.</li>
-        <li>Move the prototype onto a proper PCB in a plug-in enclosure, and plan for safety testing.</li>
+        <li>Put it in a proper plug-in enclosure, and test the overload cut-off at 9 A.</li>
       </ol>
 
       <h2>Background</h2>

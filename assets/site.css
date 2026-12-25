@@ -305,3 +305,9 @@ td{color:var(--text);font-variant-numeric:tabular-nums}
   .flow-wrap span{padding:5px 10px}
   .flow-wrap i{height:12px}
 }
+
+.proof{margin:14px 0 0;max-width:36em;color:var(--text)}
+.hero h1{font-size:clamp(1.6rem,calc((min(100vw,1200px) - 2*var(--gutter)) / 10.2),5rem)}
+.hero{padding-top:clamp(32px,5vw,60px)}
+@media (max-width:960px){.case-media{order:0}}
+@media (max-width:560px){.contact-lead a{font-size:1rem;display:inline-block}}

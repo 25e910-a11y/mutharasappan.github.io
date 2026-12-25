@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GridSense: power monitoring and fault localisation | Mutharasappan Arunachalam</title>
-  <meta name="description" content="GridSense watches a 3-phase supply phase by phase and tells maintenance staff which panel and phase has a problem. Our Stage 3 prototype logged 3.75 hours of live mains. Vishwakarma Awards 2026-27 entry by Mutharasappan Arunachalam, PSG Tech.">
+  <meta name="description" content="GridSense watches a 3-phase supply phase by phase and tells maintenance staff which panel and phase has a problem. Our one-phase Stage 3 prototype logged 3.75 hours of live mains. Vishwakarma Awards 2026-27 entry by Mutharasappan Arunachalam, PSG Tech.">
   <meta name="author" content="Mutharasappan Arunachalam">
   <meta name="theme-color" content="#ECEEE9">
   <meta name="color-scheme" content="light dark">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Mutharasappan Arunachalam">
   <meta property="og:title" content="GridSense: power monitoring and fault localisation">
-  <meta property="og:description" content="Stage 3 prototype tested on live mains: 3.75 hours, 1,102 readings, one reading every 7 s. Vishwakarma Awards 2026-27.">
+  <meta property="og:description" content="Stage 3 prototype tested on live mains: 3.75 hours, 1,102 readings on one phase. Vishwakarma Awards 2026-27.">
   <meta property="og:url" content="https://25e910-a11y.github.io/mutharasappan.github.io/projects/gridsense/">
   <meta property="og:image" content="https://25e910-a11y.github.io/mutharasappan.github.io/assets/og-gridsense.jpg">
   <meta property="og:image:width" content="1200">
@@ -97,18 +97,18 @@
     <div class="page-top">
       <div>
         <h1>GridSense</h1>
-        <p class="lead">A system that watches a 3-phase supply phase by phase and tells maintenance staff which panel and which phase has a problem, before someone has to go looking for it.</p>
+        <p class="lead">A system designed to watch a 3-phase supply phase by phase and tell maintenance staff which panel and which phase has a problem, before someone has to go looking for it.</p>
         <ul class="meta">
           <li class="lamp progress">One-phase prototype tested, Stage 3 submitted</li>
           <li>Vishwakarma Awards 2026-27</li>
           <li>Sustainable Energy: Smart Grids &amp; Decentralised Power Distribution</li>
         </ul>
       </div>
-      <div class="plate"><div class="plate-title"><span>Rating plate</span></div><dl><dt>Team</dt><dd>Three students, PSG Tech</dd><dt>Status</dt><dd>Stage 3 prototype submitted, Dec 2026</dd><dt>Prototype</dt><dd>One phase (R), breadboard build</dd><dt>Tested</dt><dd>3.75 h on live 230 V mains</dd><dt>Readings</dt><dd>1,102, one every 7 s (median)</dd><dt>PCB</dt><dd>Rev D.1 designed, DRC clean, not made yet</dd></dl></div>
+      <div class="plate"><div class="plate-title"><span>Rating plate</span></div><dl><dt>Team</dt><dd>Three students, PSG Tech</dd><dt>Status</dt><dd>Stage 3 prototype submitted, Dec 2026</dd><dt>Prototype</dt><dd>One phase (R), breadboard build</dd><dt>Tested</dt><dd>3.75 h on live 230 V mains</dd><dt>Readings</dt><dd>1,102 (median gap 7 s, average about 12 s)</dd><dt>PCB</dt><dd>Rev D.1 designed, DRC clean, not made yet</dd></dl></div>
     </div>
     <figure class="hero-fig">
-      <img src="../../assets/img/gs-breadboard-800.webp" srcset="../../assets/img/gs-breadboard-800.webp 800w, ../../assets/img/gs-breadboard-1400.webp 1400w" sizes="(max-width: 1160px) 100vw, 1120px" alt="GridSense prototype: XIAO ESP32-S3 on a breadboard with jumper wires to the PZEM-004T, temperature sensor and clock" width="1400" height="977" loading="eager" fetchpriority="high" decoding="async">
-      <figcaption>The Stage 3 prototype on our hostel room bench at PSG Tech. The mains side of the PZEM-004T is wired on screw terminals, away from the 5 V breadboard.</figcaption>
+      <img src="../../assets/img/gs-breadboard-800.webp" srcset="../../assets/img/gs-breadboard-800.webp 800w, ../../assets/img/gs-breadboard-1400.webp 1400w" sizes="(max-width: 1160px) 100vw, 1120px" alt="GridSense prototype: XIAO ESP32-S3 on a breadboard with jumper wires" width="1400" height="977" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption>The low-voltage side of the Stage 3 prototype: the XIAO ESP32-S3 on a breadboard. The mains side is wired separately on screw terminals and is not in this photo.</figcaption>
     </figure>
 
     <div class="prose">
@@ -116,12 +116,12 @@
       <p>In a campus, hospital or factory, an electrical problem usually gets found when something visibly stops working. The meters that are installed report how much energy was used. They don't say which panel or which phase started drifting, or when. So someone walks from board to board with a meter, after the trip or the damage.</p>
       <p>Electrical faults are a steady cause of fires in India. Short circuit was given as the cause of 1,567 of the 7,566 fires recorded in 2022, and of 1,780 fires in 2023 (source: NCRB, Accidental Deaths &amp; Suicides in India, 2022 and 2023). Finding a problem early matters.</p>
 
-      <h2>What GridSense does</h2>
-      <p>Each panel gets a small node that reads voltage, current, power, energy, frequency and power factor on each phase, plus the enclosure temperature. Every reading goes to a backend that checks it against alarm rules and says exactly where the problem is:</p>
+      <h2>What GridSense is designed to do</h2>
+      <p>In the full design, each panel gets a small node that reads voltage, current, power, energy, frequency and power factor on each phase, plus the enclosure temperature. Every reading goes to a backend that checks it against alarm rules and says exactly where the problem is:</p>
       <ol class="path" aria-label="How GridSense says where">
         <li>Campus</li><li>Block</li><li>Floor</li><li>Panel</li><li>Phase R / Y / B</li>
       </ol>
-      <p>Every event is logged with the panel, phase, value and time. A work order closes only after a new reading from that phase is back to normal.</p>
+      <p>Each event is logged with the panel, phase, value and time, and shows up in the dashboard. Staff can open a work order from it, and it closes only after a new reading from that phase is back to normal.</p>
 
       <h2>Alarm rules</h2>
       <div class="table-wrap"><table>
@@ -143,8 +143,8 @@
     </div>
 
     <figure class="wide">
-      <img src="../../assets/img/gs-dashboard-800.webp" srcset="../../assets/img/gs-dashboard-800.webp 800w, ../../assets/img/gs-dashboard-1600.webp 1600w" sizes="(max-width: 1160px) 100vw, 1120px" alt="GridSense dashboard: live R-phase values, cumulative energy, power factor 0.95, frequency 50.00 Hz, sensor temperature 28.9 degrees C, and a voltage trend of the last 100 samples" width="1600" height="1050" loading="lazy" decoding="async">
-      <figcaption>Our dashboard during the test: live R-phase readings and the voltage trend of the last 100 samples.</figcaption>
+      <img src="../../assets/img/gs-dashboard-800.webp" srcset="../../assets/img/gs-dashboard-800.webp 800w, ../../assets/img/gs-dashboard-1600.webp 1600w" sizes="(max-width: 1160px) 100vw, 1120px" alt="Part of the GridSense dashboard: R-phase power factor 0.95, frequency 50.00 Hz and sensor temperature 28.9 degrees C, with the Y and B phases marked not connected" width="1600" height="1050" loading="lazy" decoding="async">
+      <figcaption>Part of our dashboard with live R-phase readings. Y and B are marked not connected.</figcaption>
     </figure>
 
     <div class="prose">
@@ -153,9 +153,9 @@
       <div class="table-wrap"><table>
         <thead><tr><th>What we measured</th><th>Our target</th><th>Result</th></tr></thead>
         <tbody>
-          <tr><td>Time between readings</td><td>10 s or less</td><td>7 s (median)</td></tr>
+          <tr><td>Time between readings</td><td>10 s or less</td><td>7 s median, about 12 s average</td></tr>
           <tr><td>Delay before a reading shows, 95% of readings</td><td>120 s or less</td><td>52 s</td></tr>
-          <tr><td>Unattended logging</td><td>3 h or more</td><td>3.75 h, 1,102 readings</td></tr>
+          <tr><td>Length of the logging run</td><td>3 h or more</td><td>3.75 h, 1,102 readings</td></tr>
           <tr><td>Mains voltage</td><td>Inside 195.5 to 253 V</td><td>202 to 208 V, 205.4 V average</td></tr>
           <tr><td>Frequency</td><td></td><td>49.8 to 50.1 Hz</td></tr>
           <tr><td>Power factor</td><td></td><td>0.96 (median)</td></tr>
@@ -163,12 +163,13 @@
           <tr><td>Communication fault</td><td>Caught and logged</td><td>1 of 1 caught, logged with its time and cleared</td></tr>
         </tbody>
       </table></div>
-      <p>The voltage stayed about 11% below 230 V for the whole test, but inside the safe band, so no voltage alarm was raised.</p>
+      <p>The voltage stayed about 11% below 230 V for the whole test, but inside our alarm limits.</p>
+      <p>1,102 readings in 3.75 hours works out to one every 12 seconds on average, so some gaps were longer than the usual 7. Cutting those gaps is on our list.</p>
 
       <h2>Problems we had to solve</h2>
       <div class="problem">
         <h3>The PZEM would not answer</h3>
-        <p>The PZEM-004T gave no Modbus reply at all: 282 failed reads, so nothing reached the dashboard. It started working once we powered its measuring side from the mains line and neutral and moved it to the ESP32's hardware serial pins (D6 and D7). After that it logged a reading about every 7 seconds.</p>
+        <p>The PZEM-004T gave no Modbus reply at all: 282 failed reads, so nothing reached the dashboard. It started working once we powered its measuring side from the mains line and neutral and moved it to the ESP32's hardware serial pins (D6 and D7). After that, readings came through.</p>
       </div>
       <div class="problem">
         <h3>The PCB failed its design check</h3>
@@ -194,7 +195,7 @@
         <li>Put the node in a proper enclosure and test it on a real 3-phase supply. Add SMS and email alerts.</li>
         <li>Test real fault cases, like a lost phase or an imbalance, and practise the live demo.</li>
       </ol>
-      <p>GridSense started as our college project, the IoT Based Power Monitoring and Fault Identification System. GridSense is the short name we use for the competition. The code is on GitHub.</p>
+      <p>GridSense started as our college project, the IoT Based Power Monitoring and Fault Identification System. GridSense is the short name we use for the competition. The backend and dashboard code is on GitHub. The node firmware is not there yet.</p>
 
       <div class="note"><p>GridSense only monitors and alerts. It does not protect anything and does not replace fuses, MCBs, earthing or proper isolation. Our live tests run only from a fused feed and an MCB and RCD protected socket.</p></div>
 
