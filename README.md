@@ -13,7 +13,10 @@ I'm an Electrical and Electronics Engineering student at PSG College of Technolo
 
 ## How it's built
 
-- One HTML file with no framework, so it loads fast.
+- Plain HTML and one shared stylesheet (`assets/site.css`), no framework, so it loads fast.
+- Pages: home, one page per project (`projects/`), a printable one-page CV (`cv/`) and a 404 page.
+- The Archivo font is self-hosted (`assets/fonts/`, SIL Open Font License).
+- Photos are WebP in `assets/img/`, with a share image per page for LinkedIn and WhatsApp previews.
 - Light and dark themes, plus a "match my device" option.
 - Hosted on GitHub Pages from the `main` branch.
 
