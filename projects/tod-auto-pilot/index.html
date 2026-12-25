@@ -3,109 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ToD Auto-Pilot: load shifting for Time-of-Day electricity tariffs | Mutharasappan Arunachalam</title>
-  <meta name="description" content="ToD Auto-Pilot moves loads that can wait into cheaper Time-of-Day tariff hours to bring the electricity bill down. ESP32, PZEM-004T, RTC and SSR. Built by Mutharasappan Arunachalam, PSG College of Technology.">
+  <title>ToD Auto-Pilot: load shifting for Time-of-Day tariffs | Mutharasappan Arunachalam</title>
+  <meta name="description" content="ToD Auto-Pilot keeps loads that can wait off in the peak window of a Time-of-Day tariff. Two working versions, a 28-person survey and a capstone report at PSG Tech. By Mutharasappan Arunachalam.">
   <meta name="author" content="Mutharasappan Arunachalam">
+  <meta name="theme-color" content="#ECEEE9">
   <meta name="color-scheme" content="light dark">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="canonical" href="https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Mutharasappan Arunachalam">
   <meta property="og:title" content="ToD Auto-Pilot: load shifting for Time-of-Day tariffs">
-  <meta property="og:description" content="A device that moves loads that can wait into cheaper hours. Version 2 monitors and controls three loads at a time.">
+  <meta property="og:description" content="Runs loads that can wait in the cheaper hours. Version 2 controls three loads and was tested with three bulbs.">
   <meta property="og:url" content="https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/">
-  <meta property="og:image" content="https://25e910-a11y.github.io/mutharasappan.github.io/assets/og-card.jpg">
+  <meta property="og:image" content="https://25e910-a11y.github.io/mutharasappan.github.io/assets/og-tod.jpg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://25e910-a11y.github.io/mutharasappan.github.io/assets/og-tod.jpg">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CreativeWork",
-        "@id": "https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/#project",
-        "name": "ToD Auto-Pilot",
-        "description": "A device that moves loads that can wait into cheaper Time-of-Day tariff hours to bring the electricity bill down. Version 2 monitors and controls three loads at a time.",
-        "url": "https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/",
-        "creator": {
-          "@type": "Person",
-          "@id": "https://25e910-a11y.github.io/mutharasappan.github.io/#person",
-          "name": "Mutharasappan Arunachalam"
-        },
-        "keywords": "Time-of-Day tariff, ToD, load shifting, demand side management, ESP32, PZEM-004T, energy saving",
-        "dateModified": "2026-11-25"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/#project",
+      "name": "ToD Auto-Pilot",
+      "description": "A smart socket design that keeps deferrable loads off during the peak window of a Time-of-Day tariff. Version 2 monitors and controls three loads at a time.",
+      "url": "https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/",
+      "image": "https://25e910-a11y.github.io/mutharasappan.github.io/assets/img/tod-v1-board-800.webp",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://25e910-a11y.github.io/mutharasappan.github.io/#person",
+        "name": "Mutharasappan Arunachalam"
       },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Mutharasappan Arunachalam", "item": "https://25e910-a11y.github.io/mutharasappan.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://25e910-a11y.github.io/mutharasappan.github.io/#projects" },
-          { "@type": "ListItem", "position": 3, "name": "ToD Auto-Pilot", "item": "https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/" }
-        ]
-      }
-    ]
-  }
+      "sourceOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "PSG College of Technology"
+      },
+      "keywords": "Time-of-Day tariff, load management, smart socket, ESP32, PZEM-004T, solid state relay, TNERC",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Mutharasappan Arunachalam",
+          "item": "https://25e910-a11y.github.io/mutharasappan.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://25e910-a11y.github.io/mutharasappan.github.io/#work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ToD Auto-Pilot",
+          "item": "https://25e910-a11y.github.io/mutharasappan.github.io/projects/tod-auto-pilot/"
+        }
+      ]
+    }
+  ]
+}
   </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231C211E'/><path d='M8 32 Q17 12 26 32 T44 32 T62 32' fill='none' stroke='%23C62F2A' stroke-width='5' stroke-linecap='round'/><path d='M2 32 Q11 52 20 32 T38 32 T56 32' fill='none' stroke='%23E0A100' stroke-width='5' stroke-linecap='round'/></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/project.css">
-</head>
-<body>
-  <div class="top"><div class="in">
-    <a href="../../">Mutharasappan AR</a>
-    <a href="../../#projects">All projects</a>
-  </div></div>
-
-  <main>
-    <p class="crumbs"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / ToD Auto-Pilot</p>
-    <h1>ToD Auto-Pilot</h1>
-    <p class="lead">A device that moves loads that can wait into the cheaper hours of a Time-of-Day tariff, to bring the electricity bill down.</p>
-    <ul class="meta">
-      <li class="lamp built">Built, version 2</li>
-      <li>Load management</li>
-      <li>PSG College of Technology, Coimbatore</li>
-    </ul>
-
-    <h2>The problem</h2>
-    <p>Under a Time-of-Day (ToD) tariff, the same unit of electricity costs more at peak hours and less at off-peak hours. Many loads don't need to run at a fixed time: a pump filling a tank, a water heater, a battery charger. If they run at peak hours by habit, the bill is higher than it needs to be.</p>
-
-    <h2>What it does</h2>
-    <ul>
-      <li>Keeps the time of day with a real-time clock, so it knows which tariff period it is in.</li>
-      <li>Measures the power each load draws with a PZEM-004T energy meter module.</li>
-      <li>Switches the loads that can wait into the cheaper hours through SSRs, relays and contactors.</li>
-    </ul>
-    <p>Version 2 monitors and controls three loads at a time.</p>
-
-    <h2>Parts</h2>
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th>Part</th><th>Used for</th></tr></thead>
-      <tbody>
-        <tr><td>ESP32</td><td>Controller</td></tr>
-        <tr><td>PZEM-004T</td><td>Voltage, current, power and energy for each load</td></tr>
-        <tr><td>RTC module</td><td>Time of day for the tariff periods</td></tr>
-        <tr><td>SSR, relays and contactors</td><td>Switching the loads</td></tr>
-      </tbody>
-    </table>
+  <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap inner">
+    <a class="name" href="../../">Mutharasappan AR</a>
+    <div class="right">
+      <nav aria-label="Main">
+        <a href="../../#work">Work</a><a href="../../#timeline">Timeline</a><a href="../../#training">Training</a><a href="../../#websites">Websites</a><a href="../../cv/">CV</a><a href="../../#contact">Contact</a>
+      </nav>
+      <div class="theme" role="group" aria-label="Colour theme">
+        <button type="button" data-mode="light" aria-label="Light theme" aria-pressed="false" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-mode="dark" aria-label="Dark theme" aria-pressed="false" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+        <button type="button" data-mode="system" aria-label="Match my device" aria-pressed="false" title="Match my device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main" class="page">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../#work">Work</a> / ToD Auto-Pilot</p>
+    <div class="page-top">
+      <div>
+        <h1>ToD Auto-Pilot</h1>
+        <p class="lead">A smart socket design that keeps loads like a geyser or a pump off in the peak hours of a Time-of-Day tariff, and lets them run when power is cheaper.</p>
+        <ul class="meta">
+          <li class="lamp built">Built, version 2</li>
+          <li>Load management</li>
+          <li>Capstone project, PSG College of Technology</li>
+        </ul>
+      </div>
+      <div class="plate"><div class="plate-title"><span>Rating plate</span></div><dl><dt>Version 1</dt><dd>One load, tested with a bulb</dd><dt>Version 2</dt><dd>Three loads, tested with three bulbs</dd><dt>Parts, v1</dt><dd>About ₹1,419</dd><dt>Form</dt><dd>Open boards, no enclosure yet</dd><dt>Not tested yet</dt><dd>Real appliances, overload cut-off</dd><dt>Research</dt><dd>28-person survey, TANGEDCO engineer</dd></dl></div>
     </div>
 
-    <div class="cta">
-      <a href="../../#contact">Ask me about it</a>
-    </div>
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>Under a Time-of-Day (ToD) tariff, the same unit of electricity costs more at peak hours and less at night. In Tamil Nadu, the TNERC tariff order of September 2022 adds 25% for ToD consumers at 6 to 10 AM and 6 to 10 PM, and gives a 5% rebate from 10 PM to 5 AM. The Electricity (Rights of Consumers) Amendment Rules, 2023 extend ToD tariffs to most consumers, and straight away to anyone with a smart meter.</p>
+      <p>Many loads don't need to run at a fixed time: a geyser, a pump filling a tank, a washing machine. Moving one unit from the peak window to the night window saves 30% of the base energy charge on that unit. But people keep running these loads at peak hours, because nothing moves them automatically.</p>
 
-    <div class="more">
-      <h2>Other projects</h2>
+      <h2>What I found</h2>
+      <p>I ran a survey of 28 people through a Google Form. 71% had heard that tariffs can change with the time of day, but only 21% knew how, and only 18% usually ran heavy appliances late at night. Most were aged 18 to 25, so a wider survey of people who pay the bills is a next step. I also spoke with an Assistant Executive Engineer in TANGEDCO's distribution division about how ToD billing is rolling out.</p>
+
+      <h2>How it works</h2>
       <ul>
-        <li><a href="../gridsense/">GridSense: 3-phase power monitoring and fault localisation</a></li>
-        <li><a href="../river-waste-sparkathon/">River waste capture and source tracing (1st place, Sparkathon 2.0)</a></li>
+        <li>It is designed to plug in between the appliance and the wall socket, so no rewiring is needed. The prototypes are open boards.</li>
+        <li>A PZEM-004T module measures voltage, current, power and energy.</li>
+        <li>An ESP32 reads the time from a real-time clock and runs the tariff schedule on the device itself, so it keeps working without internet.</li>
+        <li>A solid state relay keeps the appliance off during the peak window. In version 1, the code also cuts the load and sounds a buzzer above 9 A, which is 90% of its relay's rating.</li>
+        <li>A web dashboard shows live power, energy, cost and savings, keeps an event log and lets you switch the load on or off by hand at any time.</li>
       </ul>
     </div>
-  </main>
-  <footer>Mutharasappan Arunachalam, B.E. Electrical and Electronics Engineering, PSG College of Technology, Coimbatore.</footer>
+
+    <div class="wide grid-2">
+      <figure>
+        <img src="../../assets/img/tod-v2-wiring-800.webp" srcset="../../assets/img/tod-v2-wiring-800.webp 800w, ../../assets/img/tod-v2-wiring-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 552px" alt="Wiring diagram of version 2: R, Y and B phases through CTs to three PZEM-004T modules on one serial line to a XIAO ESP32-S3, with an RTC, temperature sensor, battery and three solid state relays" width="800" height="754" loading="lazy" decoding="async">
+        <figcaption>Version 2 wiring. Each phase has its own CT and PZEM-004T, and each solid state relay switches one load.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/img/tod-v2-bench-692.webp" srcset="../../assets/img/tod-v2-bench-692.webp 692w" sizes="(max-width: 900px) 100vw, 552px" alt="Version 2 board (B) on the bench with three bulb loads (C) hanging below the table" width="692" height="850" loading="lazy" decoding="async">
+        <figcaption>Version 2 on the bench: (B) the board, (C) the three bulb loads.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose">
+      <h2>Two versions</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>Version 1</th><th>Version 2</th></tr></thead>
+        <tbody>
+          <tr><td>Controller</td><td>ESP32 with a DS1307 clock</td><td>Seeed XIAO ESP32-S3 with a clock</td></tr>
+          <tr><td>Metering</td><td>1 PZEM-004T with CT</td><td>3 PZEM-004T with CTs, on one serial line</td></tr>
+          <tr><td>Switching</td><td>1 solid state relay</td><td>3 solid state relays, one per load</td></tr>
+          <tr><td>Tested with</td><td>One bulb load</td><td>Three bulb loads</td></tr>
+        </tbody>
+      </table></div>
+      <p>The parts list for version 1 comes to about ₹1,419, including an enclosure. The dashboard is HTML, CSS and JavaScript with Chart.js. Readings are logged to a Google Sheet and the dashboard picks up the latest one every 1.5 seconds. Override commands go straight to the ESP32 over the local Wi-Fi.</p>
+    </div>
+
+    <div class="wide grid-2">
+      <figure>
+        <img src="../../assets/img/tod-v1-board-800.webp" srcset="../../assets/img/tod-v1-board-800.webp 800w" sizes="(max-width: 900px) 100vw, 552px" alt="Version 1 board: ESP32, current transformer, real-time clock with coin cell, LEDs and buzzer on a perfboard" width="800" height="604" loading="lazy" decoding="async">
+        <figcaption>The version 1 board: ESP32, clock with a coin cell, LEDs, buzzer and the current transformer.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/img/tod-dashboard-800.webp" srcset="../../assets/img/tod-dashboard-800.webp 800w, ../../assets/img/tod-dashboard-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 552px" alt="ToD Auto-Pilot dashboard in demo mode with simulated power, voltage, cost and savings" width="800" height="500" loading="lazy" decoding="async">
+        <figcaption>The dashboard in demo mode. These readings are simulated, and it is set to a Maharashtra tariff.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose">
+      <h2>How much it can save</h2>
+      <p>At a base rate of ₹8 per unit, a 2 kW geyser that runs for 1 hour a day uses about 60 units a month. Moving that from the peak window to the night window saves about ₹144 a month. These numbers are worked out from the tariff, not yet measured in a home.</p>
+
+      <h2>What's next</h2>
+      <ol class="next">
+        <li>Run a pilot with real households and record what they actually save.</li>
+        <li>Survey more people who pay the electricity bill, not just students.</li>
+        <li>Put it in a proper plug-in enclosure, and test the overload cut-off at 9 A.</li>
+      </ol>
+
+      <h2>Background</h2>
+      <p>I built ToD Auto-Pilot as my capstone project at PSG Tech. The first version was for the course Experiencing Entrepreneurship (May 2026), guided by Dr. S. Suriya. Version 2, with a market study and a startup plan, was for Venture Development (November 2026), guided by Dr. N. Muthuram.</p>
+
+      <div class="cta"><a class="btn solid" href="../../#contact">Ask me about it</a></div>
+    </div>
+    <div class="others">
+      <h2>Other projects</h2>
+      <ul><li><a href="../../projects/gridsense/">GridSense<small>3-phase power monitoring and fault localisation</small></a></li><li><a href="../../projects/river-waste-sparkathon/">River waste capture and source tracing<small>1st place, Sparkathon 2.0</small></a></li></ul>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Mutharasappan Arunachalam, B.E. Electrical and Electronics Engineering, PSG College of Technology, Coimbatore</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
 <script src="../../assets/analytics.js" defer></script>
 </body>
 </html>
