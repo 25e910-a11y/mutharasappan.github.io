@@ -80,7 +80,7 @@
     <a class="name" href="../../">Mutharasappan AR</a>
     <div class="right">
       <nav aria-label="Main">
-        <a href="../../#work">Work</a><a href="../../#timeline">Timeline</a><a href="../../#training">Training</a><a href="../../#websites">Websites</a><a href="../../cv/">CV</a><a href="../../#contact">Contact</a>
+        <a href="../../#work">Work</a><a href="../../#training">Training</a><a href="../../#websites">Websites</a><a href="../../cv/">CV</a><a href="../../#contact">Contact</a>
       </nav>
       <div class="theme" role="group" aria-label="Colour theme">
         <button type="button" data-mode="light" aria-label="Light theme" aria-pressed="false" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -113,7 +113,7 @@
       <ul>
         <li><b>Collector node.</b> A camera with an on-device model looks at what is coming downstream. Waste is diverted into the collector. Fish, and anything the model isn't sure about, pass through.</li>
         <li><b>Fish-safe barrier.</b> Floating walls leave room for fish to pass underneath, with a bubble, sound and LED barrier meant to steer them away.</li>
-        <li><b>Source tracing.</b> This was my favourite part as an EEE student. A travelling-wave fault locator on a power line finds a fault from the time a wave takes to reach each end. Here, waste counts, water flow and travel time between nodes are used the same way, to rank the river stretches most likely to be the source.</li>
+        <li><b>Source tracing.</b> This was my favourite part as an EEE student. A travelling-wave fault locator on a power line finds a fault from the time a wave takes to reach each end. Here, for each stretch, we compare the waste counted downstream with what passed upstream, shifted by the travel time (distance / water speed), minus what was collected. Stretches where extra waste keeps showing up rank highest.</li>
         <li><b>Monitoring.</b> Low-cost, solar-powered sensor nodes send data over LoRa to a map that local authorities can use to see pollution patterns.</li>
       </ul>
       <p>The system doesn't identify or accuse individuals. It only points to a stretch of river.</p>
@@ -129,7 +129,11 @@
 
     <div class="prose">
       <h2>Parts and tools</h2>
-      <p>ESP32-S3, camera with a YOLO-nano model, LoRa, MQTT, solar panel with an MPPT charge controller.</p>
+      <ul>
+        <li><b>Counting nodes:</b> ESP32-S3 with a camera and a level sensor, LoRa, solar panel with an MPPT charge controller.</li>
+        <li><b>Collector node:</b> camera with a YOLO-nano model on a Jetson or Raspberry Pi 5.</li>
+        <li><b>Gateway:</b> MQTT to the server, with GSM as backup.</li>
+      </ul>
 
       <h2>Result</h2>
       <p>The design won 1st place in Problem Statement 1, Intelligent Aquatic Waste Management and Pollution Source Localization, at Sparkathon 2.0. The event was part of Concetto'26 at IIT (ISM) Dhanbad, organised by the Society of Electronics Engineers. At the same fest, we also won 3rd place in Aeroglide.</p>
