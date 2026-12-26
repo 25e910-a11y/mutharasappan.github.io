@@ -112,6 +112,10 @@
     </figure>
 
     <div class="prose">
+      <h2>How it started</h2>
+      <p>I got this idea from the power house at our college. In a big place like that, people come to know about a fault only after it has happened. So I thought, what if every floor in every block had its own node? What if the log was kept on a server, so nothing is gone when a handwritten entry is lost or missed? And what if the power house had one clear procedure for every fault?</p>
+      <p>I did the planning, the software and the PCB design. Subhasree G does our pitching, and Aswin helped with the soldering. When the meter finally answered, it was around midnight. It was a big relief, and I was so excited to see my idea working.</p>
+
       <h2>The problem</h2>
       <p>In a campus, hospital or factory, an electrical problem usually gets found when something stops working. The installed meters show how much energy was used. They don't show which panel or phase had the problem, or when. So someone walks from board to board with a meter after the damage is done.</p>
       <p>Many fires in India start from electrical faults. Short circuit was given as the cause of 1,042 of the 5,971 fires recorded in 2024, and of 1,780 of the 7,054 in 2023 (source: <a href="https://www.ncrb.mha.gov.in/uploads/files/Table17allindia1.pdf">NCRB, Accidental Deaths &amp; Suicides in India</a>). Finding a problem early matters.</p>
@@ -195,8 +199,9 @@
         <li>Get the rev D.1 PCB made and add PZEM modules for the Y and B phases.</li>
         <li>Put the node in a proper enclosure and test it on a real 3-phase supply. Add SMS and email alerts.</li>
         <li>Test real fault cases, like a lost phase or an imbalance, and practise the live demo.</li>
+        <li>Later, try a machine learning model that warns before a fault happens. We haven't started this yet.</li>
       </ol>
-      <p>GridSense started as our college project, the IoT Based Power Monitoring and Fault Identification System. GridSense is the short name we use for the competition. The backend and dashboard code is on GitHub. The node firmware is not there yet.</p>
+      <p>GridSense started as our college project, the IoT Based Power Monitoring and Fault Identification System. GridSense is the short name we use for the competition. The backend, dashboard and node code is on GitHub. The node code there is a cleaned-up version that has not been run on the board yet.</p>
 
       <div class="note"><p>GridSense only monitors and alerts. It does not protect anything and does not replace fuses, MCBs, earthing or proper isolation. Our live tests run only from a fused feed and an MCB and RCD protected socket.</p></div>
 
